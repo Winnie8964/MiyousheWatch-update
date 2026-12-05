@@ -1,9 +1,9 @@
 {
   "versionCode": 52,
   "versionName": "2.1.29",
-  "apkUrl": "https://aka.doubaocdn.com/s/bwf3AbEmVg",
+  "apkUrl": "https://aka.doubaocdn.com/s/fGMdCf4hCM",
   "size": 615868,
-  "sha256": "da2772872b610b13d7b48fc5fa44d84c7953e33ebb61dab7e5b21e1274c7af00",
+  "sha256": "07322da98b01870b132ce71afa4779d8f60f46a9b7b6e70d2cf68976fee8d745",
   "notes": "1. 主楼评论新增「♥ 赞 / ♥ 已赞」，显示点赞数，可再次点击取消。\n2. 楼中楼每条回复同样支持点赞/取消，主楼和楼中楼共用 /apihub/sapi/upvoteReply。\n3. 读取评论时解析 stat.like_num 与 self_operation.reply_vote_attitude，刷新后保留已赞状态。\n4. 未登录提示登录，请求期间按钮禁用，失败保留原状态并提示原因。",
   "updated": "2026-12-06"
 }
