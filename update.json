@@ -1,8 +1,8 @@
 {
-  "versionCode": 46,
-  "versionName": "2.1.23",
-  "apkUrl": "https://aka.doubaocdn.com/s/q08G2UOUSn",
+  "versionCode": 47,
+  "versionName": "2.1.24",
+  "apkUrl": "https://aka.doubaocdn.com/s/fGQj494DCL",
   "size": 595388,
-  "sha256": "f79c27006f264c7b081a3274f0cd0cc66bd7936d46eb2773c57cfb6777bab02c",
-  "notes": "1. 关于页新增「检查更新」：通过 GitHub 读取版本清单。\n2. 发现新版本时显示新功能说明，并使用豆包下载直链下载 APK、下载完成后调起安装。\n3. 保留 2.1.22 发帖修复：gids、HTML content、snake_case 字段兼容。\n4. 版本 2.1.23 / versionCode 46。"
+  "sha256": "475d672bb8aa7bacc8a6c3c748ff10d108fd2ebd49700ec0bf59ede8e395d0a8",
+  "notes": "1. 修复游戏预约提示「用户未登录」：预约接口改用 stoken 登录态，不再带完整社区 Cookie。\n2. 修复手机类型缺失：账号已绑定手机时使用 Bind，手动输入手机号时使用 Self。\n3. 登录态缺少 stoken 时会提示重新登录米游社账号。\n4. 保留 2.1.23 关于页检查更新与 2.1.22 发帖修复。"
 }
