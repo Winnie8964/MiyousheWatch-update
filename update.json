@@ -4,5 +4,6 @@
   "apkUrl": "https://aka.doubaocdn.com/s/M7YLNDPKSY",
   "size": 615868,
   "sha256": "a233612ab3cf19a3dfcc0e3f43f8d62221d1657fe6219e0706b5ff9b5511a3a4",
-  "notes": "1. 「转发到米游社」改为官方同款引用式转发：调用 /instant/api/instant 创建 forward_type=1 的动态。\n2. 发布后显示「转发帖子」灰底引用卡片，自动嵌入原帖作者、来源、标题、正文和图片。\n3. 转发前确认，未登录提示先登录；已用测试账号实测成功并校验 refer_id/refer_object。\n4. 「转发/分享到其他应用」和「复制帖子链接」保持原样。"
+  "notes": "1. 「转发到米游社」改为官方同款引用式转发：调用 /instant/api/instant 创建 forward_type=1 的动态。\n2. 发布后显示「转发帖子」灰底引用卡片，自动嵌入原帖作者、来源、标题、正文和图片。\n3. 转发前确认，未登录提示先登录；已用测试账号实测成功并校验 refer_id/refer_object。\n4. 「转发/分享到其他应用」和「复制帖子链接」保持原样。",
+  "updated": "2026-12-06"
 }
