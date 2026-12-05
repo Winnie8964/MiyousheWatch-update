@@ -1,8 +1,8 @@
 {
   "versionCode": 48,
   "versionName": "2.1.25",
-  "apkUrl": "https://aka.doubaocdn.com/s/mEL0V11Oqf",
+  "apkUrl": "https://aka.doubaocdn.com/s/QMbLEKsnMV",
   "size": 599484,
-  "sha256": "629835b8dbfe199440fc561178e6f35c5c74f4ae940c0601d9fa8b9618ef30b8",
+  "sha256": "04855eb9fa170565bc0b2d0ee681273135fa0a2c002ba0615449d713165b3388",
   "notes": "1. 评论数改用服务端总回复数，不再只显示当前页条数。\n2. 补全 _(表情名) 官方表情图片、评论图片和自定义表情。\n3. 楼中楼默认折叠，点「展开楼中楼 N 条」后按官方 getSubReplies 拉取，补齐 floor_id，支持继续翻页。\n4. 楼中楼内显示回复对象、正文、图片和表情，可单独回复或删除。\n5. 保留 2.1.24 游戏预约登录修复、2.1.23 检查更新。"
 }
