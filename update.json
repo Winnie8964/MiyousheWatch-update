@@ -1,9 +1,9 @@
 {
   "versionCode": 55,
   "versionName": "2.1.32",
-  "apkUrl": "https://aka.doubaocdn.com/s/Q3nmUkrLgG",
+  "apkUrl": "https://aka.doubaocdn.com/s/E9gdUGYh2o",
   "size": 619964,
-  "sha256": "b48dd9beedb6d652f143af4a54b1ce0b5bdd606895ad1f26562e13fa5c1435fe",
-  "notes": "1. 修复取消帖子点赞：服务端取消需要 is_cancel=true，原来只传 is_upvote=false，会出现提示成功但仍是已赞。\n2. 修复重新进入帖子后已赞状态丢失：详情 self_operation 在外层，且用 attitude(0/1) 表示是否已赞，改为从外层读取 attitude，并回退 upvote_type。\n3. 已用测试账号实测点赞 9666→9665、attitude 1→0，并清理测试点赞。",
+  "sha256": "fc7713df0cff36904ed820a3fcdc1dd99f6a8b4fd49dd5d5533af6cf301cbb88",
+  "notes": "1. 修复取消帖子点赞：服务端取消需要 is_cancel=true，原来只传 is_upvote=false，会出现提示成功但仍是已赞。\n2. 修复重新进入帖子后已赞状态丢失：详情 self_operation 在外层，且用 attitude(0/1) 表示是否已赞，改为从外层读取 attitude，并回退 upvote_type。\n3. 点赞请求期间禁用按钮，避免连点造成本地计数多加。\n4. 已用测试账号实测点赞 9666→9665、attitude 1→0，并清理测试点赞。",
   "updated": "2026-12-06"
 }
