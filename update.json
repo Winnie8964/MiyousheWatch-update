@@ -1,8 +1,8 @@
 {
-  "versionCode": 47,
-  "versionName": "2.1.24",
-  "apkUrl": "https://aka.doubaocdn.com/s/fGQj494DCL",
-  "size": 595388,
-  "sha256": "475d672bb8aa7bacc8a6c3c748ff10d108fd2ebd49700ec0bf59ede8e395d0a8",
-  "notes": "1. 修复游戏预约提示「用户未登录」：预约接口改用 stoken 登录态，不再带完整社区 Cookie。\n2. 修复手机类型缺失：账号已绑定手机时使用 Bind，手动输入手机号时使用 Self。\n3. 登录态缺少 stoken 时会提示重新登录米游社账号。\n4. 保留 2.1.23 关于页检查更新与 2.1.22 发帖修复。"
+  "versionCode": 48,
+  "versionName": "2.1.25",
+  "apkUrl": "https://aka.doubaocdn.com/s/mEL0V11Oqf",
+  "size": 599484,
+  "sha256": "629835b8dbfe199440fc561178e6f35c5c74f4ae940c0601d9fa8b9618ef30b8",
+  "notes": "1. 评论数改用服务端总回复数，不再只显示当前页条数。\n2. 补全 _(表情名) 官方表情图片、评论图片和自定义表情。\n3. 楼中楼默认折叠，点「展开楼中楼 N 条」后按官方 getSubReplies 拉取，补齐 floor_id，支持继续翻页。\n4. 楼中楼内显示回复对象、正文、图片和表情，可单独回复或删除。\n5. 保留 2.1.24 游戏预约登录修复、2.1.23 检查更新。"
 }
