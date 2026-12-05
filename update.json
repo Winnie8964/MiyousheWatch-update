@@ -1,9 +1,9 @@
 {
-  "versionCode": 53,
-  "versionName": "2.1.30",
-  "apkUrl": "https://aka.doubaocdn.com/s/5AMR6RcNPQ",
-  "size": 615868,
-  "sha256": "733212126971d2d2e3e547a310c58dff19173f3aa79d7390e95edecb8bb83f7e",
-  "notes": "1. 修复展开楼中楼偶发闪退：names.get(s.rUid) 查不到被回复用户时返回 null，直接 isEmpty() 触发空指针。\n2. 现在 null 统一转空串，再决定是否显示「回复 @某人」；正常楼中楼展示和点赞不变。",
-  "updated": "2026-12-06"
+  "versionCode": 54,
+  "versionName": "2.1.31",
+  "apkUrl": "https://aka.doubaocdn.com/s/RXfLZdKqYs",
+  "size": 619964,
+  "sha256": "f59e736f3eff2266eaafb940d885a12097ae9b0c963c530664a27579456666ae",
+  "notes": "1. 新增「问题反馈 / 功能建议」入口：手机扫码填写 GitHub Issue，自动展示 App 版本、Android/API、设备型号与 ABI。\n2. 关于弹窗同步增加「问题反馈」按钮；支持复制反馈链接和环境信息、手表浏览器打开、查看已提交问题。\n3. 仓库已添加结构化反馈表单；每天 04:00 自动汇总前一天新反馈，低风险且可复现的问题直接修复并发版。",
+  "updated": "2026-12-05"
 }
