@@ -1,9 +1,9 @@
 {
-  "versionCode": 52,
-  "versionName": "2.1.29",
-  "apkUrl": "https://aka.doubaocdn.com/s/fGMdCf4hCM",
+  "versionCode": 53,
+  "versionName": "2.1.30",
+  "apkUrl": "https://aka.doubaocdn.com/s/5AMR6RcNPQ",
   "size": 615868,
-  "sha256": "07322da98b01870b132ce71afa4779d8f60f46a9b7b6e70d2cf68976fee8d745",
-  "notes": "1. 主楼评论新增「♥ 赞 / ♥ 已赞」，显示点赞数，可再次点击取消。\n2. 楼中楼每条回复同样支持点赞/取消，主楼和楼中楼共用 /apihub/sapi/upvoteReply。\n3. 读取评论时解析 stat.like_num 与 self_operation.reply_vote_attitude，刷新后保留已赞状态。\n4. 未登录提示登录，请求期间按钮禁用，失败保留原状态并提示原因。",
+  "sha256": "733212126971d2d2e3e547a310c58dff19173f3aa79d7390e95edecb8bb83f7e",
+  "notes": "1. 修复展开楼中楼偶发闪退：names.get(s.rUid) 查不到被回复用户时返回 null，直接 isEmpty() 触发空指针。\n2. 现在 null 统一转空串，再决定是否显示「回复 @某人」；正常楼中楼展示和点赞不变。",
   "updated": "2026-12-06"
 }
