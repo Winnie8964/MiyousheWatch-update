@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 米游社手表版更新清单
+    url: https://raw.githubusercontent.com/Winnie8964/MiyousheWatch-update/main/update.json
+    about: 查看最新版本与更新说明
