@@ -1,9 +1,9 @@
 {
   "versionCode": 54,
   "versionName": "2.1.31",
-  "apkUrl": "https://aka.doubaocdn.com/s/RXfLZdKqYs",
+  "apkUrl": "https://aka.doubaocdn.com/s/3u9mNKh1yH",
   "size": 619964,
-  "sha256": "f59e736f3eff2266eaafb940d885a12097ae9b0c963c530664a27579456666ae",
+  "sha256": "4f143a9c762727da536d679a78e63021e7efa35162d22173471da63907f46b74",
   "notes": "1. 新增「问题反馈 / 功能建议」入口：手机扫码填写 GitHub Issue，自动展示 App 版本、Android/API、设备型号与 ABI。\n2. 关于弹窗同步增加「问题反馈」按钮；支持复制反馈链接和环境信息、手表浏览器打开、查看已提交问题。\n3. 仓库已添加结构化反馈表单；每天 04:00 自动汇总前一天新反馈，低风险且可复现的问题直接修复并发版。",
   "updated": "2026-12-05"
 }
