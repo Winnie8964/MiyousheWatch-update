@@ -1,9 +1,9 @@
 {
-  "versionCode": 51,
-  "versionName": "2.1.28",
-  "apkUrl": "https://aka.doubaocdn.com/s/M7YLNDPKSY",
+  "versionCode": 52,
+  "versionName": "2.1.29",
+  "apkUrl": "https://aka.doubaocdn.com/s/bwf3AbEmVg",
   "size": 615868,
-  "sha256": "a233612ab3cf19a3dfcc0e3f43f8d62221d1657fe6219e0706b5ff9b5511a3a4",
-  "notes": "1. 「转发到米游社」改为官方同款引用式转发：调用 /instant/api/instant 创建 forward_type=1 的动态。\n2. 发布后显示「转发帖子」灰底引用卡片，自动嵌入原帖作者、来源、标题、正文和图片。\n3. 转发前确认，未登录提示先登录；已用测试账号实测成功并校验 refer_id/refer_object。\n4. 「转发/分享到其他应用」和「复制帖子链接」保持原样。",
+  "sha256": "da2772872b610b13d7b48fc5fa44d84c7953e33ebb61dab7e5b21e1274c7af00",
+  "notes": "1. 主楼评论新增「♥ 赞 / ♥ 已赞」，显示点赞数，可再次点击取消。\n2. 楼中楼每条回复同样支持点赞/取消，主楼和楼中楼共用 /apihub/sapi/upvoteReply。\n3. 读取评论时解析 stat.like_num 与 self_operation.reply_vote_attitude，刷新后保留已赞状态。\n4. 未登录提示登录，请求期间按钮禁用，失败保留原状态并提示原因。",
   "updated": "2026-12-06"
 }
