@@ -1,9 +1,9 @@
 {
-  "versionCode": 54,
-  "versionName": "2.1.31",
-  "apkUrl": "https://aka.doubaocdn.com/s/yU6hYT2ttT",
+  "versionCode": 55,
+  "versionName": "2.1.32",
+  "apkUrl": "https://aka.doubaocdn.com/s/NMXNszECUB",
   "size": 619964,
-  "sha256": "8f0b8399e7f58b6b1ecf26dcb994ca22cc5f50963b6a239f0f948a70f57b33bf",
-  "notes": "1. 新增「问题反馈 / 功能建议」入口：手机扫码填写 GitHub Issue，自动展示 App 版本、Android/API、设备型号与 ABI。\n2. 关于弹窗同步增加「问题反馈」按钮；支持复制反馈链接和环境信息、手表浏览器打开、查看已提交问题。\n3. 仓库已添加结构化反馈表单；每天 04:00 自动汇总前一天新反馈，低风险且可复现的问题直接修复并发版。",
-  "updated": "2026-12-05"
+  "sha256": "0079dd86522e252378514a7a9a92a88d8af854aab7f48e521e37a0488c2432d1",
+  "notes": "1. 修复取消帖子点赞：服务端取消需要 is_cancel=true，原来只传 is_upvote=false，会出现提示成功但仍是已赞。\n2. 修复重新进入帖子后已赞状态丢失：详情用 self_operation.attitude(0/1) 表示是否已赞，改为优先读取 attitude，并回退 upvote_type。\n3. 已用测试账号实测点赞 9666→9665、attitude 1→0，并清理测试点赞。",
+  "updated": "2026-12-06"
 }
