@@ -1,9 +1,9 @@
 {
-  "versionCode": 66,
-  "versionName": "2.1.43",
-  "apkUrl": "https://aka.doubaocdn.com/s/VAdK2u0lvK",
+  "versionCode": 67,
+  "versionName": "2.1.44",
+  "apkUrl": "https://aka.doubaocdn.com/s/OPOv2nwZ4o",
   "size": 636648,
-  "sha256": "2ac4ea0dae8abf582b1a032a1d7b6c9e83a61c7fe4bedbf8cf1acb17073a5dd0",
-  "notes": "1. 「签到工具」的字母 V 改为日历勾选图标。\n2. 「游戏中心」的字母 G 改为游戏手柄图标。\n3. 图标保留原 34dp 圆角描边底，并跟随主题强调色。",
+  "sha256": "b350cce1b4b1fab98bbaa6109fcbe4aad20723c7279b07740845f586295e0bec",
+  "notes": "修复一些小问题",
   "updated": "2026-12-06"
 }
