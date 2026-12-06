@@ -1,0 +1,69 @@
+name: Import compressed fonts
+
+on:
+  push:
+    paths:
+      - .github/workflows/import-compressed-fonts.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import-fonts:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Download compressed fonts from Doubao CDN
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p fonts/compressed
+          dl() {
+            curl -fL --retry 5 --retry-delay 3 --retry-all-errors \
+              --connect-timeout 20 --max-time 300 "$1" -o "fonts/compressed/$2"
+            test -s "fonts/compressed/$2"
+          }
+          dl "https://aka.doubaocdn.com/s/oAT4T9F5b2" "yuanshen.ttf"
+          dl "https://aka.doubaocdn.com/s/ti7glrU0oI" "honkai-anima.ttf"
+          dl "https://aka.doubaocdn.com/s/4C2nDc8tBG" "hsr-subtitle.ttf"
+          dl "https://aka.doubaocdn.com/s/ORCkdpQ7tx" "hsr-hmt.ttf"
+          dl "https://aka.doubaocdn.com/s/2DH1wymEmh" "hsr-ingame.ttf"
+          dl "https://aka.doubaocdn.com/s/o20U91xTUL" "xingbugudi.ttf"
+          dl "https://aka.doubaocdn.com/s/oaJOVAZcas" "zzz-bold.ttf"
+          dl "https://aka.doubaocdn.com/s/0MbEughNSw" "zzz-light.ttf"
+
+      - name: Verify SHA-256
+        shell: bash
+        working-directory: fonts/compressed
+        run: |
+          set -euo pipefail
+          cat > SHA256SUMS <<'EOF'
+          370c36ae8d72cc9fff2f23023b04f6a4977261902c4c277d001b667a3d17675a  yuanshen.ttf
+          0396b47256b3adbe1517a8d09280de5fc53debb5f1de4d798792e886f7567a68  honkai-anima.ttf
+          3d8b4615afb38e94dd879e6272096a43f78035ba2bb3ce327c55261133cda4e7  hsr-subtitle.ttf
+          625c2e8ff306347b920ea69fe336c6cbf03d9631450855fb9f5c925d14bc0491  hsr-hmt.ttf
+          7c4731bbb2d109f7ec2fcc6ee2536362802a8be8195a166a65c4ecf830554789  hsr-ingame.ttf
+          a8721d7c4aa3e6f151c3a61e5bb21f4ec17c6302f7a4c2d31b0ef3a124b9d05e  xingbugudi.ttf
+          b24427a5556091e720f7d19d68034fe7745874ed9f73e977f288d8546a43da6d  zzz-bold.ttf
+          7ccb9cc0ee2f1341b59fa2661e8c45ebc55e57082698ef80a7a26836ce2981e1  zzz-light.ttf
+          EOF
+          sha256sum -c SHA256SUMS
+
+      - name: Commit compressed fonts
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add fonts/compressed
+          if git diff --cached --quiet; then
+            echo "Compressed fonts already present; nothing to commit."
+          else
+            git commit -m "fonts: add compressed GB2312 variants"
+            git push
+          fi
