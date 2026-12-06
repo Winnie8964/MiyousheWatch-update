@@ -1,9 +1,9 @@
 {
-  "versionCode": 63,
-  "versionName": "2.1.40",
-  "apkUrl": "https://aka.doubaocdn.com/s/ulMp6yYPjL",
+  "versionCode": 64,
+  "versionName": "2.1.41",
+  "apkUrl": "https://aka.doubaocdn.com/s/SiiA9oLelU",
   "size": 632252,
-  "sha256": "155a71aca18082c870487d2940f27dfa3622ebc4986a2fd32e069ca343eaba7c",
-  "notes": "1. 「我的帖子」改为帖子 + 动态合并流，转发帖子不再漏显。\n2. 转发动态显示引用原帖卡片，点击进入原帖详情。\n3. 用户主页首Tab改为「发布」，接口异常时自动回退旧帖子接口。",
+  "sha256": "b0dbd97da2d47a741d8062ebbddb7c6c77893c4232a899a444af11e9ea8181ff",
+  "notes": "1. 「我的帖子」合并流支持直接删除自己的论坛帖子。\n2. 删除前二次确认，成功后自动刷新列表。\n3. 仅本人主页显示删除入口；转发动态仍点击原帖。",
   "updated": "2026-12-06"
 }
