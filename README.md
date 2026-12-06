@@ -8,4 +8,8 @@
 - `sha256` / `size`
 - `notes`：新功能与修复说明
 
-主项目：https://github.com/Winnie8964/MiyousheWatch
+字体目录：
+- `fonts/`：完整版 TTF
+- `fonts/compressed/`：GB2312 常用字压缩版 TTF
+
+主项目：https://github.com/honkainexusanima/MiyousheWatch
