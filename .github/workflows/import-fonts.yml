@@ -1,0 +1,69 @@
+name: Import custom fonts
+
+on:
+  push:
+    paths:
+      - .github/workflows/import-fonts.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import-fonts:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Download fonts from Doubao CDN
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p fonts
+          dl() {
+            curl -fL --retry 5 --retry-delay 3 --retry-all-errors \
+              --connect-timeout 20 --max-time 300 "$1" -o "fonts/$2"
+            test -s "fonts/$2"
+          }
+          dl "https://aka.doubaocdn.com/s/gUHZWuhFOV" "yuanshen.ttf"
+          dl "https://aka.doubaocdn.com/s/CIEB9b5NJE" "honkai-anima.ttf"
+          dl "https://aka.doubaocdn.com/s/NzGtvMsaRZ" "hsr-subtitle.ttf"
+          dl "https://aka.doubaocdn.com/s/KbEMgjno3E" "hsr-hmt.ttf"
+          dl "https://aka.doubaocdn.com/s/yCaoGIC3Ie" "hsr-ingame.ttf"
+          dl "https://aka.doubaocdn.com/s/pRqslzBYAo" "xingbugudi.ttf"
+          dl "https://aka.doubaocdn.com/s/e0WLcrI1Yt" "zzz-bold.ttf"
+          dl "https://aka.doubaocdn.com/s/agrkLYlaIR" "zzz-light.ttf"
+
+      - name: Verify SHA-256
+        shell: bash
+        working-directory: fonts
+        run: |
+          set -euo pipefail
+          cat > SHA256SUMS <<'EOF'
+          0159a159c5c787ace60d9f4be0c4560821e5773ed2dad701bb2f1a648b4c7c11  yuanshen.ttf
+          e17163b9967b0d08adda63824a5521c018d865bde91cf57a66048bba1ac8b114  honkai-anima.ttf
+          bc0da1de2ac0440cf249573fb407eee1dc9d8338c65af6a8c23d219017fca6e9  hsr-subtitle.ttf
+          3cc8239c3d5564780164701b9041b4f45b715175421d378ea206bb53a6b73934  hsr-hmt.ttf
+          b299da998c03ef1e5b8ca306b50dcb37720215aace943c1eb762e7e85fc9e14d  hsr-ingame.ttf
+          33b7c2b588ebeaa059e76ddcf883a66d64a32c6dce6e499d9aa1869444ae82b6  xingbugudi.ttf
+          d2ac904501673027d6ca891abdcd346d2ae6527a713fcb477a151b47162185b2  zzz-bold.ttf
+          7e02378ac53e9e79950ac9002d04a9a3238ebb502151634164ee04bcd841f4a4  zzz-light.ttf
+          EOF
+          sha256sum -c SHA256SUMS
+
+      - name: Commit fonts
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add fonts
+          if git diff --cached --quiet; then
+            echo "Fonts already present; nothing to commit."
+          else
+            git commit -m "fonts: add downloadable custom fonts"
+            git push
+          fi
