@@ -1,0 +1,40 @@
+name: Upload 2.1.44 artifacts
+
+on:
+  push:
+    paths:
+      - '.github/workflows/upload-2.1.44.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download and verify
+        run: |
+          set -euo pipefail
+          mkdir -p release
+          curl -fL --retry 3 --retry-delay 5 -o release/MiyousheWatch-2.1.44-armv7a.apk "https://aka.doubaocdn.com/s/OPOv2nwZ4o"
+          curl -fL --retry 3 --retry-delay 5 -o release/MiyousheWatch-src-2.1.44.zip "https://aka.doubaocdn.com/s/AVOCJYsNVQ"
+          echo "b350cce1b4b1fab98bbaa6109fcbe4aad20723c7279b07740845f586295e0bec  release/MiyousheWatch-2.1.44-armv7a.apk" | sha256sum -c -
+          echo "adb49e616feecdd94eafc28b3b25b421f4617990fb3234059241544260443bba  release/MiyousheWatch-src-2.1.44.zip" | sha256sum -c -
+          ls -lh release
+
+      - name: Commit artifacts
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add release/MiyousheWatch-2.1.44-armv7a.apk release/MiyousheWatch-src-2.1.44.zip
+          if git diff --cached --quiet; then
+            echo "Artifacts already present"
+          else
+            git commit -m "Add MiyousheWatch 2.1.44 APK and source"
+            git push
+          fi
