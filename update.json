@@ -1,9 +1,9 @@
 {
-  "versionCode": 61,
-  "versionName": "2.1.38",
-  "apkUrl": "https://aka.doubaocdn.com/s/Vh2UMUqv5m",
+  "versionCode": 62,
+  "versionName": "2.1.39",
+  "apkUrl": "https://aka.doubaocdn.com/s/Gs8vgtViBa",
   "size": 628156,
-  "sha256": "07892942b0cb1ddf039aaba553b13f51ead042f1f318f9272a71fca54657e4f9",
-  "notes": "1. 在线字体库新增「学习强国」字体，共 9 款。\n2. 完整版保留全部字符；压缩版按 GB2312 常用字、ASCII 和常用标点做子集。\n3. 两个版本均提供豆包源和 GitHub 源，分别校验大小与 SHA-256。",
+  "sha256": "edccab0f7d6782df4020874d63d3945646fd124529663ccb70cd2b9d5fd17cd8",
+  "notes": "1. 所有站外网页跳转统一弹出确认框：浏览器打开 / 应用内打开 / 取消。\n2. 米游社、米哈游、HoYoLab 及其子域名保持站内 WebView，不弹窗。\n3. 网页内部继续点击站外链接时同样先询问。",
   "updated": "2026-12-06"
 }
