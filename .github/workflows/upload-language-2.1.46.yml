@@ -1,0 +1,34 @@
+name: Upload 2.1.46 language packs
+
+on:
+  push:
+    paths:
+      - '.github/workflows/upload-language-2.1.46.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify
+        run: |
+          mkdir -p language/2.1.46
+          curl -fsSL "https://aka.doubaocdn.com/s/b943knLode" -o language/2.1.46/zh-TW.json
+          curl -fsSL "https://aka.doubaocdn.com/s/6KzFsgWa8D" -o language/2.1.46/en.json
+          curl -fsSL "https://aka.doubaocdn.com/s/o5THOgYj5w" -o language/2.1.46/ja.json
+          curl -fsSL "https://aka.doubaocdn.com/s/2AZUnw6Fc9" -o language/2.1.46/ko.json
+          echo "3d0be1fb407c072654ff686715cc3d46f8a5fa6f78c7825dc6a5e8df2bb4da14  language/2.1.46/zh-TW.json" | sha256sum -c
+          echo "7f57406c558c7480fe44f51d803bd9284960255fdd503b82aacc54f69089239d  language/2.1.46/en.json" | sha256sum -c
+          echo "d937eb8f82f2ac47c371a69725549c731bb8b1a37b273644b1322f42cbfddb6e  language/2.1.46/ja.json" | sha256sum -c
+          echo "cedf7355827e175f409ee3b8b9dbcf3ef533a4bd407285bb379efb04e388f8b3  language/2.1.46/ko.json" | sha256sum -c
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add language/2.1.46
+          git commit -m "Add 2.1.46 language packs" || true
+          git push
