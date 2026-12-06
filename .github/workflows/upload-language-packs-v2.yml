@@ -1,0 +1,34 @@
+name: Update language packs
+
+on:
+  push:
+    paths:
+      - '.github/workflows/upload-language-packs-v2.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify
+        run: |
+          mkdir -p language
+          curl -fsSL "https://aka.doubaocdn.com/s/A6C5tCXNyQ" -o language/zh-TW.json
+          curl -fsSL "https://aka.doubaocdn.com/s/5Jn7VdgGxn" -o language/en.json
+          curl -fsSL "https://aka.doubaocdn.com/s/zAL7J0at0U" -o language/ja.json
+          curl -fsSL "https://aka.doubaocdn.com/s/QCjqVVKOm6" -o language/ko.json
+          echo "dbf99181c64814244a7a6be4020d06641a160a2bb2fe2459b00a40d632b90118  language/zh-TW.json" | sha256sum -c
+          echo "65545de13c100e486f8dd6504cdd07126727210e333665a28cf95c5bfd3959d4  language/en.json" | sha256sum -c
+          echo "2a0ddad908def80182fcb7df7a793ec553a7217d91928c482bf5daceabf777c3  language/ja.json" | sha256sum -c
+          echo "55f9abd3c1b2730123cb98c56544f66ad70f12e97d4008cc9ec012ac39f2f5b7  language/ko.json" | sha256sum -c
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add language
+          git commit -m "Update 2.1.45 language packs" || true
+          git push
