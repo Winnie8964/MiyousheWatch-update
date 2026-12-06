@@ -1,9 +1,9 @@
 {
-  "versionCode": 68,
-  "versionName": "2.1.45",
-  "apkUrl": "https://aka.doubaocdn.com/s/oNB0XbVaBp",
+  "versionCode": 69,
+  "versionName": "2.1.46",
+  "apkUrl": "https://aka.doubaocdn.com/s/lV4AIM2bBU",
   "size": 644840,
-  "sha256": "ee826e0fceb093464ff645d7eed5c65bb0a6ecbb699c3badd76ac82a2a87e175",
-  "notes": "修复一些小问题",
+  "sha256": "912ee02c09d4f5d35c1bccdb810c3d052e23249c0f5aa853074af22227090b37",
+  "notes": "可删除已下载字体和语言包",
   "updated": "2026-12-06"
 }
