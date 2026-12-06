@@ -1,9 +1,9 @@
 {
-  "versionCode": 69,
-  "versionName": "2.1.46",
-  "apkUrl": "https://aka.doubaocdn.com/s/lV4AIM2bBU",
-  "size": 644840,
-  "sha256": "912ee02c09d4f5d35c1bccdb810c3d052e23249c0f5aa853074af22227090b37",
-  "notes": "可删除已下载字体和语言包",
+  "versionCode": 74,
+  "versionName": "2.1.51",
+  "apkUrl": "https://aka.doubaocdn.com/s/SKjVKMfgTJ",
+  "size": 657128,
+  "sha256": "e26881f37e3ff57b5f3679cb95a2131b57ca9f9f7d7c0e11101d3a293e16946b",
+  "notes": "新增 HoYoLab 国际服扩展包与每日签到；进一步压缩运行内存；更新扩展包下载直链",
   "updated": "2026-12-06"
 }
