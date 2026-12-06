@@ -1,9 +1,9 @@
 {
-  "versionCode": 64,
-  "versionName": "2.1.41",
-  "apkUrl": "https://aka.doubaocdn.com/s/SiiA9oLelU",
+  "versionCode": 65,
+  "versionName": "2.1.42",
+  "apkUrl": "https://aka.doubaocdn.com/s/JlUJJ680uh",
   "size": 632252,
-  "sha256": "b0dbd97da2d47a741d8062ebbddb7c6c77893c4232a899a444af11e9ea8181ff",
-  "notes": "1. 「我的帖子」合并流支持直接删除自己的论坛帖子。\n2. 删除前二次确认，成功后自动刷新列表。\n3. 仅本人主页显示删除入口；转发动态仍点击原帖。",
+  "sha256": "573b5755a8312f1df69b9b1383df2969f1d48644d721507d36647eabaea6ac93",
+  "notes": "1. 帖子正文中的 HTML 链接和裸网址都可点击。\n2. 站内链接直接在内置 WebView 打开，保留登录态。\n3. 站外链接沿用浏览器打开 / 应用内打开 / 取消确认框。",
   "updated": "2026-12-06"
 }
