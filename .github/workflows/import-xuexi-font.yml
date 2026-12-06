@@ -1,0 +1,57 @@
+name: Import Xuexi Qiangguo font
+
+on:
+  push:
+    paths:
+      - .github/workflows/import-xuexi-font.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import-font:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Download full and compressed fonts
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p fonts fonts/compressed
+          curl -fL --retry 5 --retry-delay 3 --retry-all-errors \
+            --connect-timeout 20 --max-time 300 \
+            "https://aka.doubaocdn.com/s/d4mlzDJXpc" -o "fonts/xuexiqiangguo.ttf"
+          curl -fL --retry 5 --retry-delay 3 --retry-all-errors \
+            --connect-timeout 20 --max-time 300 \
+            "https://aka.doubaocdn.com/s/OVANRydAmO" -o "fonts/compressed/xuexiqiangguo.ttf"
+          test -s "fonts/xuexiqiangguo.ttf"
+          test -s "fonts/compressed/xuexiqiangguo.ttf"
+
+      - name: Verify SHA-256
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd fonts
+          sha256sum -c <<'EOF'
+          41efcd1a542a8e3c3ecb19ea8cc1ef87ef8443f911f7920fa601d207e0c207e6  xuexiqiangguo.ttf
+          92768fff21480dfe4afecb5fdb12d5a310cd890e91553e996fdf18000985c164  compressed/xuexiqiangguo.ttf
+          EOF
+
+      - name: Commit Xuexi Qiangguo font
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add fonts/xuexiqiangguo.ttf fonts/compressed/xuexiqiangguo.ttf
+          if git diff --cached --quiet; then
+            echo "Font already present; nothing to commit."
+          else
+            git commit -m "fonts: add Xuexi Qiangguo full and compressed variants"
+            git push
+          fi
