@@ -1,0 +1,30 @@
+name: Upload 2.1.45
+
+on:
+  push:
+    paths:
+      - '.github/workflows/upload-2.1.45.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify
+        run: |
+          mkdir -p release
+          curl -fsSL "https://aka.doubaocdn.com/s/JBOycSELjD" -o release/MiyousheWatch-2.1.45-armv7a.apk
+          curl -fsSL "https://aka.doubaocdn.com/s/j8mYY2QeCH" -o release/MiyousheWatch-src-2.1.45.zip
+          echo "47ee77eb0bf9d7f2e04950abc4c963ac18e18cda60e6f738322ed3f449f320d0  release/MiyousheWatch-2.1.45-armv7a.apk" | sha256sum -c
+          echo "17cf377c09fa2bbad8bb11ecd0c8847a27e27a0eecf3f30f32331a509cd327f0  release/MiyousheWatch-src-2.1.45.zip" | sha256sum -c
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add release
+          git commit -m "Add 2.1.45 release files" || true
+          git push
