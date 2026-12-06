@@ -1,9 +1,9 @@
 {
-  "versionCode": 65,
-  "versionName": "2.1.42",
-  "apkUrl": "https://aka.doubaocdn.com/s/JlUJJ680uh",
-  "size": 632252,
-  "sha256": "573b5755a8312f1df69b9b1383df2969f1d48644d721507d36647eabaea6ac93",
-  "notes": "1. 帖子正文中的 HTML 链接和裸网址都可点击。\n2. 站内链接直接在内置 WebView 打开，保留登录态。\n3. 站外链接沿用浏览器打开 / 应用内打开 / 取消确认框。",
+  "versionCode": 66,
+  "versionName": "2.1.43",
+  "apkUrl": "https://aka.doubaocdn.com/s/VAdK2u0lvK",
+  "size": 636648,
+  "sha256": "2ac4ea0dae8abf582b1a032a1d7b6c9e83a61c7fe4bedbf8cf1acb17073a5dd0",
+  "notes": "1. 「签到工具」的字母 V 改为日历勾选图标。\n2. 「游戏中心」的字母 G 改为游戏手柄图标。\n3. 图标保留原 34dp 圆角描边底，并跟随主题强调色。",
   "updated": "2026-12-06"
 }
