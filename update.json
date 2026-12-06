@@ -1,9 +1,9 @@
 {
-  "versionCode": 59,
-  "versionName": "2.1.36",
-  "apkUrl": "https://aka.doubaocdn.com/s/0cNfr3vINj",
+  "versionCode": 60,
+  "versionName": "2.1.37",
+  "apkUrl": "https://aka.doubaocdn.com/s/6G5XQUuT0a",
   "size": 628156,
-  "sha256": "6cc3e60af9584c7c082e155ce95427b99abe5db0963ce2c3ba4cb18af132ca78",
-  "notes": "1. 在线字体库新增压缩版 / 完整版切换。\n2. 压缩版按 GB2312 常用字、ASCII 和常用标点做字体子集，体积更小；完整版保留全部字符。\n3. 8 款字体两种版本均支持豆包源和 GitHub 源，一键下载并应用，分别校验大小和 SHA-256。",
-  "updated": "2026-12-06"
+  "sha256": "6e0d27acde567611a69e0b1b41a1f0477c976f9ea9b4288a6e8df5be49b99014",
+  "notes": "1. GitHub 用户名迁移到 honkainexusanima，检查更新、问题反馈、关于页项目链接和在线字体直链全部同步。\n2. 新用户名下 update.json 与字体 raw 直链已实测可访问。",
+  "updated": "2026-07-06"
 }
